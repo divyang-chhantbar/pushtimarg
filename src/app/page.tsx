@@ -1,65 +1,126 @@
-import Image from "next/image";
+import { HomeHero } from "@/components/home-hero";
+import { LearningPath } from "@/components/learning-path";
+import { ConceptCard } from "@/components/concept-card";
+import { GranthCard } from "@/components/granth-card";
+import { Logo } from "@/components/logo";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <div className="flex flex-col w-full">
+      <HomeHero />
+      <LearningPath />
+      
+      {/* Featured Concepts Section */}
+      <section className="py-24">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="mb-12 flex items-end justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-heading text-4xl md:text-5xl font-medium text-foreground mb-4">Core Concepts</h2>
+              <p className="text-muted-foreground text-lg">Essential principles to understand the tradition. Each concept is presented with clarity and depth.</p>
+            </div>
+            <a href="/concepts" className="hidden sm:inline-flex text-primary font-medium hover:text-primary/80 transition-colors pb-2">
+              View all concepts &rarr;
+            </a>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ConceptCard 
+              title="Pushti" 
+              description="The unalloyed, unconditional grace of the Divine. It is the core philosophy that true spiritual union is achieved only through divine grace, not individual effort alone."
+              href="/concepts/pushti"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <ConceptCard 
+              title="Seva" 
+              description="Loving, selfless service offered to Shrinathji. It is not ritualistic worship, but a spontaneous overflow of devotion and love."
+              href="/concepts/seva"
+            />
+            <ConceptCard 
+              title="Brahmasambandh" 
+              description="The sacred initiation that establishes a direct, eternal relationship between the soul and the Supreme Reality."
+              href="/concepts/brahmasambandh"
+            />
+            <ConceptCard 
+              title="Krupa" 
+              description="The divine compassion that descends upon the devotee, awakening the dormant seed of devotion and love."
+              href="/concepts/krupa"
+            />
+          </div>
+          <div className="mt-8 sm:hidden text-center">
+            <a href="/concepts" className="inline-flex text-primary font-medium hover:text-primary/80 transition-colors">
+              View all concepts &rarr;
+            </a>
+          </div>
         </div>
-      </main>
+      </section>
+      
+      {/* Featured Granths Section */}
+      <section className="py-24 bg-muted/20 border-t border-border/40">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="mb-12 flex items-end justify-between">
+            <div className="max-w-2xl">
+              <h2 className="font-heading text-4xl md:text-5xl font-medium text-foreground mb-4">Manuscript Library</h2>
+              <p className="text-muted-foreground text-lg">Explore the foundational texts with authentic translations, meaning, and profound commentary.</p>
+            </div>
+            <a href="/granths" className="hidden sm:inline-flex text-primary font-medium hover:text-primary/80 transition-colors pb-2">
+              Enter the library &rarr;
+            </a>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <GranthCard 
+              title="Yamunashtakam" 
+              author="Shri Mahaprabhuji"
+              verses={9}
+              href="/granths/yamunashtakam"
+            />
+            <GranthCard 
+              title="Siddhant Rahasya" 
+              author="Shri Mahaprabhuji"
+              verses={8}
+              href="/granths/siddhant-rahasya"
+            />
+            <GranthCard 
+              title="Navratna" 
+              author="Shri Mahaprabhuji"
+              verses={9}
+              href="/granths/navratna"
+            />
+            <GranthCard 
+              title="Bhakti Vardhini" 
+              author="Shri Mahaprabhuji"
+              verses={11}
+              href="/granths/bhakti-vardhini"
+            />
+            <GranthCard 
+              title="Vivek Dhairya Ashraya" 
+              author="Shri Mahaprabhuji"
+              verses={17}
+              href="/granths/vivek-dhairya-ashraya"
+            />
+            <GranthCard 
+              title="Chatusshloki" 
+              author="Shri Mahaprabhuji"
+              verses={4}
+              href="/granths/chatusshloki"
+            />
+          </div>
+        </div>
+      </section>
+      
+      {/* Footer minimal */}
+      <footer className="py-16 border-t border-border bg-background">
+        <div className="container mx-auto px-4 max-w-6xl flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+          <div className="flex flex-col items-center md:items-start gap-4">
+            <Logo />
+            <p className="text-muted-foreground text-sm max-w-xs">
+              A digital manuscript library preserving timeless wisdom for the modern seeker.
+            </p>
+          </div>
+          <div className="text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} Pushtimarg Library. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
